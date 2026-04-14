@@ -168,6 +168,25 @@ Retrieve details of a single product using its unique MongoDB ID.
   ```
 - **500 Internal Server Error**: If the `:id` parameter is improperly formatted (not a valid MongoDB ObjectId).
 
+### 2.3 Delete Product (Dummy Endpoint)
+Delete a product by its ID. This is a dummy endpoint that returns a success message without actually deleting the product from the database.
+
+- **Method:** `DELETE`
+- **Endpoint:** `/products/:id` (Replace `:id` with an actual product ID)
+- **Headers:** `None` required.
+- **Payload:** `None`
+
+**Expected Outcomes:**
+- **200 OK**: Returns a success message. The product is NOT actually deleted from the database.
+  ```json
+  {
+    "success": true,
+    "message": "Product ID 64bfc882f0... deleted successfully"
+  }
+  ```
+
+**Note:** This is a dummy endpoint for testing purposes. The product will still exist in the database after calling this endpoint. The server will log the message to the console but will not perform any database deletion.
+
 ---
 
 ## 3. Order Endpoints

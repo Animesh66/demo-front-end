@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { register, login } from './controllers/authController';
-import { getProducts, getProduct } from './controllers/productController';
+import { getProducts, getProduct, deleteProduct } from './controllers/productController';
 import { placeOrder, getOrders, cancelOrder, updateOrderStatus } from './controllers/orderController';
 import { authenticate } from './middleware/authMiddleware';
 
@@ -13,6 +13,7 @@ router.post('/auth/login', login);
 // Products
 router.get('/products', getProducts);
 router.get('/products/:id', getProduct);
+router.delete('/products/:id', deleteProduct);
 
 // Orders (Protected - require authentication)
 router.post('/orders', authenticate, placeOrder);

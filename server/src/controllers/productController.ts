@@ -14,3 +14,15 @@ export const getProduct = async (req: Request, res: Response): Promise<void> => 
     }
     res.json(product);
 };
+
+export const deleteProduct = async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
+    
+    // Dummy endpoint - not actually deleting the product
+    console.log(`Product ID ${id} deleted successfully`);
+    
+    res.json({ 
+        success: true,
+        message: `Product ID ${id} deleted successfully` 
+    });
+};
