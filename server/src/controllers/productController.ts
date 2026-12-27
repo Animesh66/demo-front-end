@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { isValidObjectId } from 'mongoose';
 import { ProductModel } from '../db';
 
 export const getProducts = async (req: Request, res: Response): Promise<void> => {
@@ -7,7 +8,9 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
 };
 
 export const getProduct = async (req: Request, res: Response): Promise<void> => {
-    const product = await ProductModel.findById(req.params.id);
+    const { id } = req.params;
+    // An id that MongoDB cannot read, such as "abc", is an unknown product
+    const product = isValidObjectId(id) ? await ProductModel.findById(id) : null;
     if (!product) {
         res.status(404).json({ message: 'Product not found' });
         return;

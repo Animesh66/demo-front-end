@@ -4,6 +4,7 @@ import cron from 'node-cron';
 import { connectDB, seedProducts } from './db';
 import routes from './routes';
 import { updateOrderStatuses } from './controllers/orderController';
+import { errorHandler } from './middleware/errorMiddleware';
 
 const app  = express();
 let PORT = 3000;
@@ -12,6 +13,7 @@ const MAX_PORT_RETRIES = 5;
 app.use(cors());
 app.use(express.json());
 app.use('/api', routes);
+app.use(errorHandler);
 
 // Helper function to start server with port fallback
 const startServer = (port: number, retries: number = 0): void => {
